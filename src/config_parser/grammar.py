@@ -21,8 +21,7 @@ const_eval: "!" "(" NAME ")"
 NAME: /[a-zA-Z][a-zA-Z0-9]*/
 NUMBER: /[+-]?\d+\.\d+/
 
-COMMENT: /\|#(.|
-)*?#\|/
+COMMENT: /\|#[\s\S]*?#\|/
 
 %import common.WS
 %ignore WS
