@@ -2,8 +2,8 @@
 
 from typing import Any
 from lark import Lark, Transformer, UnexpectedInput, v_args
+from lark.exceptions import VisitError
 from .grammar import GRAMMAR
-
 
 class ConfigSyntaxError(Exception):
     """Исключение при синтаксической или семантической ошибке."""
@@ -68,4 +68,10 @@ def parse_config(text: str) -> dict[str, Any]:
         ) from exc
 
     transformer = ConfigTransformer()
-    return transformer.transform(tree)
+    try:
+        return transformer.transform(tree)
+    except VisitError as exc:
+        if isinstance(exc.orig_exc, ConfigSyntaxError):
+            raise exc.orig_exc from exc
+        raise
+
